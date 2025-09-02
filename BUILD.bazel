@@ -1,0 +1,19 @@
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+load(":eslint.bzl", "eslint_test")
+
+sh_binary(
+    name = "eslint",
+    srcs = [":eslint.sh"],
+)
+
+filegroup(
+    name = "srcs",
+    srcs = [
+        "a.ts"
+    ]
+)
+
+eslint_test(
+    name = "lint",
+    srcs = [":srcs"]
+)
